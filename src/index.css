@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 * {
@@ -77,6 +76,34 @@ a {
   display: none;
 }
 
+.site-wrapper {
+  position: relative;
+  overflow-x: clip;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #c9a45c, #eb51ba);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 200;
+  pointer-events: none;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
 /* HERO */
 
 .hero {
@@ -88,10 +115,22 @@ a {
   flex-direction: column;
   justify-content: center;
   position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -12% 0;
+  z-index: 0;
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.35)),
-    url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1800")
-    center/cover no-repeat;
+    url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1800") center/cover no-repeat;
+  will-change: transform;
+}
+
+.hero-parallax {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content {
@@ -113,9 +152,9 @@ a {
   font-weight: 900;
 }
 
-.hero h1 span,
-.section h2 span,
-.footer h2 span {
+.hero h1 .gold-text,
+.section h2 .gold-text,
+.footer h2 .gold-text {
   color: #c9a45c;
 }
 
@@ -132,12 +171,17 @@ a {
   bottom: 30px;
   left: 8%;
   right: 8%;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   color: #cccccc;
   font-size: 11px;
   letter-spacing: 2px;
   gap: 15px;
+}
+
+.scroll-cue {
+  display: inline-block;
 }
 
 /* COMMON SECTIONS */
@@ -374,7 +418,7 @@ a {
     border-top: 1px solid #333;
   }
 
-  #menu-toggle:checked ~ .nav-links {
+  #menu-toggle:checked~.nav-links {
     display: flex;
   }
 
@@ -391,6 +435,9 @@ a {
     height: 650px;
     min-height: 550px;
     padding: 70px 6% 110px;
+  }
+
+  .hero-bg {
     background-position: center;
   }
 
