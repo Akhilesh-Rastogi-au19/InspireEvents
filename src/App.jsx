@@ -3,6 +3,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
 import "./index.css";
 
@@ -14,6 +15,108 @@ import shreeCement from "./assets/events/shree cement.jpeg";
 import VivoKishanTak from "./assets/events/VivoKishanTak.jpeg";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const INSTAGRAM_URL =
+  "https://www.instagram.com/inspirebliss.events?cnvx=MTFibzFhNjhlMXo3Zg==";
+const WHATSAPP_AND_PHONE_URL =
+  "https://www.instagram.com/inspirebliss.events?cnvx=MTFibzFhNjhlMXo3Zg==";
+const FACEBOOK_URL = "https://m.facebook.com/profile.php?id=100083349961669";
+const EMAIL_ADDRESS = "inspireevents16@gmail.com";
+
+function InstagramIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      <path d="M9.5 9.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .6.3.6.8 1.2 1.4 1.7.6.5 1.2.8 1.8 1 .3.1.4 0 .6-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .6-.3 1.3-.9 1.6-.6.3-1.5.4-2.5.1-1.3-.4-2.8-1.3-4.1-2.6-1.3-1.3-2.2-2.8-2.6-4.1-.3-1-.2-1.9.1-2.5z" />
+    </svg>
+  );
+}
+
+const socialLinks = [
+  {
+    name: "Instagram",
+    href: INSTAGRAM_URL,
+    icon: InstagramIcon,
+    external: true,
+    label: "@inspirebliss.events",
+  },
+  {
+    name: "WhatsApp",
+    href: WHATSAPP_AND_PHONE_URL,
+    icon: WhatsAppIcon,
+    external: true,
+    label: "WhatsApp",
+  },
+  {
+    name: "Phone",
+    href: WHATSAPP_AND_PHONE_URL,
+    icon: Phone,
+    external: true,
+    label: "Phone",
+  },
+  {
+    name: "Facebook",
+    href: FACEBOOK_URL,
+    icon: FacebookIcon,
+    external: true,
+    label: "Inspire Bliss Events",
+  },
+  {
+    name: "Email",
+    href: `mailto:${EMAIL_ADDRESS}`,
+    icon: Mail,
+    external: false,
+    label: EMAIL_ADDRESS,
+  },
+];
 
 const events = [
   {
@@ -342,6 +445,30 @@ function App() {
             "-=0.35"
           )
           .from(
+            ".footer-col",
+            {
+              y: 26,
+              opacity: 0,
+              duration: 0.6,
+              stagger: 0.1,
+              ease: "power3.out",
+              clearProps: "transform",
+            },
+            "-=0.3"
+          )
+          .from(
+            ".social-icon-btn",
+            {
+              scale: 0.8,
+              opacity: 0,
+              duration: 0.45,
+              stagger: 0.06,
+              ease: "back.out(1.6)",
+              clearProps: "transform",
+            },
+            "-=0.35"
+          )
+          .from(
             ".footer-bottom",
             {
               y: 16,
@@ -506,12 +633,13 @@ function App() {
 
       {/* CONTACT */}
       <footer id="contact" className="footer">
-        <p className="section-label">LET'S CONNECT</p>
+        <div className="footer-cta">
+          <p className="section-label">LET'S CONNECT</p>
 
-        <h2>
-          <span className="line-mask">
-            <span className="line-inner">HAVE AN EVENT</span>
-          </span>
+                <h2>
+                  <span className="line-mask">
+                    <span className="line-inner">HAVE AN EVENT</span>
+                  </span>
           <span className="line-mask">
             <span className="line-inner">
               <span className="gold-text">IN MIND?</span>
@@ -523,38 +651,101 @@ function App() {
           Let's create something unforgettable together.
         </p>
 
-        <div className="contact-links">
-          <a href="https://wa.me/91XXXXXXXXXX">
-            WhatsApp ↗
-          </a>
+          <div className="contact-links">
+            <a
+              href={WHATSAPP_AND_PHONE_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <WhatsAppIcon size={17} />
+              <span>WhatsApp</span>
+              <ArrowUpRight size={15} />
+            </a>
 
-          <a href="mailto:YOUR_EMAIL@gmail.com">
-            Email Us ↗
-          </a>
+            <a
+              href={WHATSAPP_AND_PHONE_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Phone size={17} />
+              <span>Phone</span>
+              <ArrowUpRight size={15} />
+            </a>
 
-          <a
-            href="https://www.instagram.com/inspirebliss.events/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Instagram ↗
-          </a>
+            <a href={`mailto:${EMAIL_ADDRESS}`}>
+              <Mail size={17} />
+              <span>{EMAIL_ADDRESS}</span>
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </div>
 
-          <a
-            href="https://www.facebook.com/people/Inspire-Bliss-Events/100083349961669/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            facebook ↗
-          </a>
+        <div className="footer-grid">
+          <div className="footer-col footer-brand">
+            <a href="#home" className="logo">
+              INSPIRE<span>BLISS.</span>
+            </a>
+
+            <p className="footer-tagline">
+              Turning ideas into extraordinary live shows, corporate summits,
+              sports leagues, and unforgettable brand experiences.
+            </p>
+
+            <div className="social-icons" aria-label="Social Media Links">
+              {socialLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="social-icon-btn"
+                    aria-label={item.name}
+                    title={item.name}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noreferrer" : undefined}
+                  >
+                    <Icon size={18} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="footer-col footer-nav">
+            <p className="footer-col-title">EXPLORE</p>
+            <div className="footer-nav-links">
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#events">Events</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </div>
+
+          <div className="footer-col footer-contact-col">
+            <p className="footer-col-title">GET IN TOUCH</p>
+            <div className="footer-reach-list">
+              {socialLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="footer-reach-link"
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noreferrer" : undefined}
+                  >
+                    <Icon size={16} />
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         <div className="footer-bottom">
-          <a href="#home" className="logo">
-            INSPIRE<span>BLISS.</span>
-          </a>
-
           <p>© 2026 Inspirebliss Events. All rights reserved.</p>
+          <p className="footer-motto">CREATIVE IDEAS. PERFECT EXECUTION.</p>
         </div>
       </footer>
     </div>
